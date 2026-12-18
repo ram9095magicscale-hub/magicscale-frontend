@@ -389,6 +389,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "./context/ThemeContext";
 import { useAuth } from "./context/AuthContext/useAuth";
 import { Sun, Moon } from "lucide-react";
+import { companyDetails } from "../data/companyDetails";
 
 const LiveClock = () => {
   const [time, setTime] = useState(new Date());
@@ -490,6 +491,17 @@ const Header = () => {
                 </Link>
               </motion.div>
             ))}
+            <motion.div whileHover={{ y: -2 }} transition={{ type: "spring", stiffness: 400 }}>
+              <a
+                href={`https://wa.me/${companyDetails.phone.whatsappGroup}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2 text-[14px] font-bold text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors relative group"
+              >
+                Book Demo
+                <span className="absolute bottom-0 left-5 right-5 h-0.5 bg-indigo-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></span>
+              </a>
+            </motion.div>
           </nav>
 
           {/* Right Section: Theme Toggle + Clock */}
@@ -569,6 +581,15 @@ const Header = () => {
                   {link.name}
                 </Link>
               ))}
+              <a
+                href={`https://wa.me/${companyDetails.phone.whatsappGroup}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="block text-2xl font-bold text-gray-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+              >
+                Book Demo
+              </a>
               
               {/* Mobile Auth Links */}
               <div className="pt-6 mt-6 border-t border-gray-100 dark:border-white/5 space-y-4">
