@@ -50,6 +50,11 @@ export default function EnquiryModal() {
 
     try {
       await contactAPI.submitMessage({ ...formData, source: 'enquiry_modal' });
+      fetch("https://crm.magicscale.in/api/whatsapp/leads/website", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      }).catch(() => {});
       setStatus("success");
       setTimeout(() => setIsOpen(false), 2000);
     } catch (error) {
