@@ -11,6 +11,22 @@ import { API_URL } from "../services/api";
 
 const BlogsPage = () => {
   const [blogPosts, setBlogPosts] = useState([]);
+  const [selectedGuideCategory, setSelectedGuideCategory] = useState("All");
+  const guideCategories = [
+    "All",
+    "Zomato Onboarding",
+    "Swiggy Onboarding",
+    "Legal Compliance",
+    "Cloud Kitchen",
+    "Growth & Marketing",
+    "Payouts & Margins",
+    "Operations & Tech",
+    "Delivery Partner",
+  ];
+  const filteredGuides =
+    selectedGuideCategory === "All"
+      ? ALL_SEO_GUIDES_LIST
+      : ALL_SEO_GUIDES_LIST.filter((g) => g.categoryEn === selectedGuideCategory);
   const [email, setEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
@@ -111,8 +127,24 @@ const BlogsPage = () => {
                 Practical guides for Swiggy, Zomato, FSSAI licensing, payouts, and cloud kitchen launches.
               </p>
             </div>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {guideCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedGuideCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+                    selectedGuideCategory === cat
+                      ? "bg-indigo-600 border-indigo-600 text-white shadow-sm"
+                      : "bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-800 text-gray-600 dark:text-gray-300 hover:border-indigo-400"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {ALL_SEO_GUIDES_LIST.map((guide) => (
+              {filteredGuides.map((guide) => (
                 <Link
                   key={guide.slug}
                   to={guide.slug}

@@ -49,6 +49,7 @@ import PaymentRedirect from "./Pages/PaymentRedirect";
 import ZomatoOnboardingFeePage from "./Pages/ZomatoOnboardingFeePage";
 import SeoGuideTemplate from "./components/SeoGuideTemplate";
 import { seoGuidesData } from "./data/seoGuidesData";
+import { extraSeoGuidesList } from "./data/allSeoGuides";
 
 import Subscriptions from './Pages/UserDashboard/Subscriptions'; 
 
@@ -103,6 +104,13 @@ function App() {
         <Route path="/fssai-license-for-cloud-kitchen" element={<SeoGuideTemplate guide={seoGuidesData["fssai-cloud-kitchen"]} />} />
         <Route path="/zomato-swiggy-commission-charges-guide" element={<SeoGuideTemplate guide={seoGuidesData["commission-payouts"]} />} />
         <Route path="/how-to-start-cloud-kitchen-india" element={<SeoGuideTemplate guide={seoGuidesData["cloud-kitchen"]} />} />
+        {extraSeoGuidesList.map((guide) => (
+          <Route
+            key={guide.slug}
+            path={guide.slug}
+            element={<SeoGuideTemplate guide={guide} />}
+          />
+        ))}
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/careers/:id" element={<JobDetailsPage />} />
         <Route path="/login" element={<Login />} />
