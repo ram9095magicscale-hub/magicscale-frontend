@@ -47,6 +47,8 @@ import KravyCoursePage from "./Pages/depthcard/KravyCoursePage/KravyCoursePage";
 import ComboCoursePage from "./Pages/depthcard/ComboCoursePage/ComboCoursePage";
 import PaymentRedirect from "./Pages/PaymentRedirect";
 import ZomatoOnboardingFeePage from "./Pages/ZomatoOnboardingFeePage";
+import SeoGuideTemplate from "./components/SeoGuideTemplate";
+import { seoGuidesData } from "./data/seoGuidesData";
 
 import Subscriptions from './Pages/UserDashboard/Subscriptions'; 
 
@@ -96,6 +98,11 @@ function App() {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/blogs/:id" element={<BlogDetailsPage />} />
         <Route path="/zomato-delivery-partner-onboarding-fee" element={<ZomatoOnboardingFeePage />} />
+        <Route path="/how-to-register-restaurant-on-zomato" element={<SeoGuideTemplate guide={seoGuidesData["register-zomato"]} />} />
+        <Route path="/how-to-register-restaurant-on-swiggy" element={<SeoGuideTemplate guide={seoGuidesData["register-swiggy"]} />} />
+        <Route path="/fssai-license-for-cloud-kitchen" element={<SeoGuideTemplate guide={seoGuidesData["fssai-cloud-kitchen"]} />} />
+        <Route path="/zomato-swiggy-commission-charges-guide" element={<SeoGuideTemplate guide={seoGuidesData["commission-payouts"]} />} />
+        <Route path="/how-to-start-cloud-kitchen-india" element={<SeoGuideTemplate guide={seoGuidesData["cloud-kitchen"]} />} />
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/careers/:id" element={<JobDetailsPage />} />
         <Route path="/login" element={<Login />} />

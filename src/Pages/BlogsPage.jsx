@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { ALL_SEO_GUIDES_LIST } from "../components/SeoGuideTemplate";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BlogCard from "../components/BlogCard";
@@ -91,6 +94,50 @@ const BlogsPage = () => {
                 </div>
             </div>
         </div>
+
+        {/* Featured SEO Guides Hub */}
+        <section className="pb-16 px-6 sm:px-12 md:px-24">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+                  Free Bilingual Guides (EN / हिंदी)
+                </p>
+                <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white">
+                  Step-by-Step Playbooks & Checklists
+                </h2>
+              </div>
+              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md">
+                Practical guides for Swiggy, Zomato, FSSAI licensing, payouts, and cloud kitchen launches.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {ALL_SEO_GUIDES_LIST.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  to={guide.slug}
+                  className="group rounded-3xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all"
+                >
+                  <div>
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 mb-4">
+                      {guide.categoryEn}
+                    </span>
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
+                      {guide.titleEn}
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-2.5 leading-relaxed">
+                      {guide.descEn}
+                    </p>
+                  </div>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                    Read Free Guide
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Blog Grid */}
         <section className="pb-32 px-6 sm:px-12 md:px-24">
