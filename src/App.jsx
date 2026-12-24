@@ -46,6 +46,7 @@ import JobDetailsPage from "./Pages/JobDetailsPage";
 import KravyCoursePage from "./Pages/depthcard/KravyCoursePage/KravyCoursePage";
 import ComboCoursePage from "./Pages/depthcard/ComboCoursePage/ComboCoursePage";
 import PaymentRedirect from "./Pages/PaymentRedirect";
+import ZomatoOnboardingFeePage from "./Pages/ZomatoOnboardingFeePage";
 
 import Subscriptions from './Pages/UserDashboard/Subscriptions'; 
 
@@ -94,6 +95,7 @@ function App() {
         <Route path="/blogs" element={<BlogsPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/blogs/:id" element={<BlogDetailsPage />} />
+        <Route path="/zomato-delivery-partner-onboarding-fee" element={<ZomatoOnboardingFeePage />} />
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/careers/:id" element={<JobDetailsPage />} />
         <Route path="/login" element={<Login />} />
