@@ -782,7 +782,7 @@ const ZomatoOnboardingFeePage = () => {
                               {w.deductedLabel}
                             </p>
                             <p className="text-xl font-extrabold text-[#C81E2B] dark:text-rose-300 mt-0.5">
-                              -{w.deducted}
+                              {w.deducted}
                             </p>
                           </div>
                           <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-3.5 border border-emerald-100 dark:border-emerald-900/50">
